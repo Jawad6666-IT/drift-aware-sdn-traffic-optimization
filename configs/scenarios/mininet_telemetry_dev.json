@@ -1,0 +1,15 @@
+{
+  "profile": "mininet_telemetry_dev_v1",
+  "scope": "telemetry development only",
+  "sample_seconds": 5,
+  "forecast_horizon_seconds": 30,
+  "pilot_duration_seconds": 60,
+  "development_duration_seconds": 600,
+  "pilot_seeds": [101, 102, 103],
+  "development_seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209],
+  "reserved_final_seeds": [1001, 1002, 1003],
+  "max_boundary_lateness_seconds": 0.25,
+  "max_counter_read_seconds": 0.20,
+  "min_valid_aggregate_fraction": 0.95,
+  "counter_command_timeout_seconds": 0.20
+}

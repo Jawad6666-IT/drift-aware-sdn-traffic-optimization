@@ -1,0 +1,13 @@
+{
+  "profile": "mininet_topology_v1",
+  "scope": "topology verification only; provisional SDD pilot values, not final experiment settings",
+  "switch": "s1",
+  "hosts": {"h1": "10.0.0.1/24", "h2": "10.0.0.2/24", "h3": "10.0.0.3/24"},
+  "switch_ports": {"h1": 1, "h2": 2, "h3": 3},
+  "capacity_bps": 10000000,
+  "queues": {
+    "delay_sensitive": {"id": 1, "host": "h1", "min_bps": 1000000, "protected_min_bps": 3000000, "max_bps": 10000000},
+    "bulk": {"id": 2, "host": "h2", "min_bps": 2000000, "max_bps": 10000000}
+  },
+  "verification": {"warmup_seconds": 2, "duration_seconds": 12, "offered_bps_per_source": 12000000, "upper_tolerance_fraction": 0.25, "minimum_utilization_fraction": 0.65, "server_ports": [5201, 5202]}
+}

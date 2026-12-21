@@ -1,0 +1,8 @@
+{
+  "profile": "isolated_mininet_enforcement_v1",
+  "policy_sha256": "51bead8ab27f5abd69f3825b2933a745fbc85fcc07b0a63da207e8c8d17a8268",
+  "topology_sha256": "b8a35cc0d416e091d79ada4b0eae3d3ba301fa82956a2bb383d9d502dcedeabb",
+  "readback_timeout_seconds": 3,
+  "poll_seconds": 0.1,
+  "final_test_access_allowed": false
+}

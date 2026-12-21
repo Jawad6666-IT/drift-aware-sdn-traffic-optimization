@@ -1,0 +1,77 @@
+{
+  "status": "CANDIDATE",
+  "allow_live": false,
+  "base": "df19ead",
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "modes": [
+    "ordinary",
+    "reactive",
+    "point",
+    "interval_only",
+    "drift_only",
+    "proposed"
+  ],
+  "duration_s": 600,
+  "shift_s": 300,
+  "analysis_s": [
+    300,
+    600
+  ],
+  "stable_bulk_bps": [
+    5200000,
+    5500000,
+    5800000
+  ],
+  "shift_bulk_bps": [
+    10500000,
+    12000000,
+    13500000
+  ],
+  "delay_bps": 400000,
+  "shift_block_s": 30,
+  "minimum_mean_gain_ms": 1,
+  "all_seeds_improve": true,
+  "max_per_pair_bulk_penalty": 0.05,
+  "max_infrastructure_retries": 1,
+  "policy": {
+    "workflow": "mininet_offered_bps_v1",
+    "units": "bps",
+    "model": "random_forest",
+    "model_version": "0d86e4d80ab3dbc7b5df811ffe10a78f05203f4075ecd9ac64cbb0ff667c8bdd",
+    "drift_manifest_sha256": "2a3637b6304dd00afefdcf9cc9022515594a0ebe122cc5021d74aba21169f87f",
+    "sample_seconds": 5,
+    "horizon_seconds": 30,
+    "entry_bps": 9000000,
+    "release_bps": 7000000,
+    "capacity_bps": 10000000,
+    "delay_queue_id": 1,
+    "baseline_min_bps": 1000000,
+    "protected_min_bps": 3000000,
+    "bulk_queue_id": 2,
+    "bulk_min_bps": 2000000,
+    "cooldown_seconds": 15,
+    "action_budget": 10,
+    "decision_ttl_seconds": 5,
+    "modes": [
+      "ordinary",
+      "reactive",
+      "point",
+      "interval_only",
+      "drift_only",
+      "proposed"
+    ]
+  },
+  "pilot_schedule_sha256": "c603e7617558b909d3c93ba0a8b2d2e9e6284c4c9a1699570e3d502ec8f41381",
+  "pilots": {
+    "ordinary": "d4f3072d41234a747c20920b32746083e135232f193363939e9a71246048e407",
+    "reactive": "aea601cef52e7990b5c846807589b2b4f8485a2b1f99cf6aae3ea5f3a00cb7e1",
+    "point": "2e47052c12f30055f5348185c9f990276cbe4d5cae3f031fad0dca092dead89f",
+    "interval_only": "d4aa82da7582f2993604ef9fd2ee9f68774c2962b81fa41fa25ef81e9ac472df",
+    "drift_only": "88d01c3c5942c78252454df68267f05afa47982c669d0b2f9eb6b19f06ec50df",
+    "proposed": "66703e652de47c9a0f85da328459f588d9492f29aa373152c5f3e5242c0a80b1"
+  }
+}

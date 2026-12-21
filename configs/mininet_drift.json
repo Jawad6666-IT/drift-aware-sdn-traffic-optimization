@@ -1,0 +1,19 @@
+{
+  "workflow": "mininet_offered_bps_v1",
+  "model": "random_forest",
+  "model_manifest_sha256": "1b0d290884446d535a549f5869ca2a426f31f2e61391bd993ce2cc06216d16e4",
+  "calibration_manifest_sha256": "d69ca2ec6e85e0fab9c2bdf56319e2b145816e4590aa6e750dd445253d57d97e",
+  "processed_manifest_sha256": "9ad5ad0f571931873ab42929ae75843a3b713a24dca2778665134327cf5c0d10",
+  "sample_seconds": 5,
+  "horizon_seconds": 30,
+  "window_pairs": 6,
+  "consecutive_breaches": 3,
+  "consecutive_recoveries": 3,
+  "trigger_quantile": 0.9,
+  "recovery_quantile": 0.5,
+  "minimum_calibration_rolling_scores": 30,
+  "threshold_selection": "calibration_only_nearest_rank_rolling_mae",
+  "pilot_run_id": "telemetry_pilot_001",
+  "final_test_access_allowed": false,
+  "automatic_retraining": false
+}

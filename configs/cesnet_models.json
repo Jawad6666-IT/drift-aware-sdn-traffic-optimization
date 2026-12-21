@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "dataset_id": "cesnet_agg23_v1",
+  "training_split": "train",
+  "selection_split": "tune",
+  "selection_metric": "mae_bytes",
+  "tie_break": "rmse_bytes_then_candidate_order",
+  "ma_windows": [3, 6],
+  "rf_seed": 42,
+  "rf_n_jobs": 2,
+  "rf_candidates": [
+    {"n_estimators": 80, "max_depth": 12, "min_samples_leaf": 4, "max_features": 1.0},
+    {"n_estimators": 80, "max_depth": 18, "min_samples_leaf": 4, "max_features": 1.0},
+    {"n_estimators": 80, "max_depth": 18, "min_samples_leaf": 4, "max_features": "sqrt"}
+  ],
+  "refit_after_selection": false
+}

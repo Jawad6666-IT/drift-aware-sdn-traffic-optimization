@@ -1,0 +1,15 @@
+{
+  "dataset": "CESNET-AGG23",
+  "schema_version": 1,
+  "sampling_seconds": 60,
+  "forecast_horizon_seconds": 60,
+  "target_column": "bytes",
+  "target_unit": "bytes",
+  "lags": [0, 1, 2, 3, 4, 5],
+  "rolling_mean_windows": [3, 6],
+  "sampling_timestamp": "source_label; logical end proxy only",
+  "timezone": "not established",
+  "history_policy": "within_partition_contiguous_observed",
+  "missing_policy": "exclude_no_imputation",
+  "split_config_sha256": "fb228a783b2ca84b3401932a1927d160fc78980c50c869c784e5be252cb8c93b"
+}

@@ -1,0 +1,20 @@
+{
+  "workflow": "mininet_offered_bps_v1",
+  "dataset_manifest_sha256": "bfde3f9bc086aae9015efa7ff38e31b487c4473a926ede10ddf0db2acdde7ac3",
+  "sample_seconds": 5,
+  "horizon_seconds": 30,
+  "history_windows": 6,
+  "availability_guard_windows": 1,
+  "moving_average_candidates": [3, 6],
+  "random_state": 42,
+  "random_forest_candidates": [
+    {"n_estimators": 80, "max_depth": 4, "min_samples_leaf": 4, "max_features": 1.0},
+    {"n_estimators": 100, "max_depth": 6, "min_samples_leaf": 6, "max_features": 1.0},
+    {"n_estimators": 100, "max_depth": 8, "min_samples_leaf": 8, "max_features": 0.75}
+  ],
+  "nominal_coverage": 0.9,
+  "minimum_calibration_samples": 30,
+  "selection_metric": "tune_mae_bps",
+  "refit_after_selection": false,
+  "final_test_access_allowed": false
+}

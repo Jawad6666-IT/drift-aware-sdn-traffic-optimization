@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dataset_id": "cesnet_agg23_v1",
+  "calibration_split": "calibration",
+  "method": "absolute_residual_order_statistic_v1",
+  "coverage": 0.90,
+  "min_calibration_n": 30,
+  "lower_bound": "clip_at_zero",
+  "frozen_model_version": "cesnet_point_v1"
+}

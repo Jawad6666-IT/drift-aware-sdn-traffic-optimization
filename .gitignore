@@ -1,0 +1,52 @@
+# Python environments and caches
+/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Data, trained models and generated results
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/artifacts/**
+!/artifacts/**/
+!/artifacts/**/.gitkeep
+/runs/**
+!/runs/**/
+!/runs/**/.gitkeep
+/reports/**
+!/reports/**/
+!/reports/**/.gitkeep
+*.log
+*.joblib
+*.pkl
+*.zip
+*.tar.gz
+
+# Private academic documents and project records
+/docs/private/
+/PROJECT_STATE.md
+/PROJECT_DECISION_LOG.md
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+/.lab/

@@ -1,0 +1,4 @@
+scenario,seed,left,right,policy,ref,delta_ms,bulk_penalty_pct,delta_actions
+shifted,1001,final_shifted_1001_proposed_001,final_shifted_1001_interval_only_001,proposed,interval_only,-0.36532594999999546,-0.5923878658719314,1
+shifted,1002,final_shifted_1002_proposed_001,final_shifted_1002_interval_only_001,proposed,interval_only,0.138702949999999,0.2029394669102403,1
+shifted,1003,final_shifted_1003_proposed_001,final_shifted_1003_interval_only_001,proposed,interval_only,2.02331225,3.023747496301719,1

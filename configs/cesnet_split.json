@@ -1,0 +1,52 @@
+{
+  "dataset": "CESNET-AGG23",
+  "doi": "10.5281/zenodo.8053021",
+  "archive_sha256": "174120ed501061912c79007bfeba0f57ea3329cc0608ad854cf27ba8cc65170c",
+  "sampling_seconds": 60,
+  "forecast_horizon_seconds": 60,
+  "target_column": "bytes",
+  "target_unit": "bytes",
+  "split_method": "chronological_expected_minute_grid",
+  "split_percentages": [
+    60,
+    15,
+    15,
+    10
+  ],
+  "timestamp_timezone": "not established",
+  "timestamp_window_label": "start/end convention unconfirmed",
+  "eda_allowed_partitions": [
+    "train"
+  ],
+  "gap_policy": "Preserve gaps and exclude affected forecasting windows",
+  "partitions": {
+    "train": {
+      "start_inclusive": "2023-02-25 00:00:00",
+      "end_exclusive": "2023-04-06 11:49:00",
+      "expected_minutes": 58309,
+      "observed_rows": 58008,
+      "missing_minutes": 301
+    },
+    "tune": {
+      "start_inclusive": "2023-04-06 11:49:00",
+      "end_exclusive": "2023-04-16 14:47:00",
+      "expected_minutes": 14578,
+      "observed_rows": 14578,
+      "missing_minutes": 0
+    },
+    "calibration": {
+      "start_inclusive": "2023-04-16 14:47:00",
+      "end_exclusive": "2023-04-26 17:44:00",
+      "expected_minutes": 14577,
+      "observed_rows": 14577,
+      "missing_minutes": 0
+    },
+    "test": {
+      "start_inclusive": "2023-04-26 17:44:00",
+      "end_exclusive": "2023-05-03 11:43:00",
+      "expected_minutes": 9719,
+      "observed_rows": 9719,
+      "missing_minutes": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the software and identify the revision used."
+title: "Drift-Aware Traffic Forecasting and Risk-Constrained QoS Control for Enterprise Software-Defined Networks"
+type: software
+authors:
+  - family-names: Ullah
+    given-names: Jawad
