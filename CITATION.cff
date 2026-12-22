@@ -5,3 +5,5 @@ type: software
 authors:
   - family-names: Ullah
     given-names: Jawad
+version: "0.1.0"
+repository-code: "https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization"

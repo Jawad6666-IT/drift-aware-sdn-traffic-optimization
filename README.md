@@ -1,5 +1,7 @@
 # Drift-Aware Traffic Forecasting and Risk-Constrained QoS Control for Enterprise Software-Defined Networks
 
+[![Offline unit tests](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/workflows/offline.yml/badge.svg)](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/workflows/offline.yml)
+
 A Python command-line prototype for forecasting offered traffic and controlling two queues on an emulated bottleneck. The study compares six policies in a dedicated Mininet lab. It does not establish production performance.
 
 **Result.** In shifted traffic, the proposed controller increased mean paired post-shift P95 round-trip time by 0.599 ms relative to interval-only control. One of three seeds improved. The bulk and action limits held. [Paired observations](docs/paired.csv) · [Protocol](docs/final_protocol.md) · [Run registry](docs/final_registry.csv)
@@ -44,7 +46,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest -q tests/unit
 ```
 
-The original guest passed 269 tests at c3371f3. The hosted workflow is a draft until its first successful run.
+The original guest passed 269 tests at c3371f3. [GitHub Actions offline tests](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/runs/51102730850) passed on commit fc5efcb.
 
 ## Run a live topology check
 
