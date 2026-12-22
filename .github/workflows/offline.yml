@@ -18,3 +18,6 @@ jobs:
       - run: python -m pytest -q tests/unit
         env:
           MPLBACKEND: Agg
+      - name: Verify dashboard evidence and exports
+        working-directory: SDN_Dashboard
+        run: python -B -m unittest -v test_dashboard

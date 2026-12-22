@@ -50,3 +50,7 @@ Thumbs.db
 *.xlsx
 *.pptx
 /.lab/
+
+# Dashboard environment and secrets
+**/.dashboard-env/
+**/.streamlit/secrets.toml

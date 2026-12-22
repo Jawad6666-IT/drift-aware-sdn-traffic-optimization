@@ -35,6 +35,39 @@ flowchart TD
 
 [Forecast windows](docs/mininet_forecasting.md) · [Drift](docs/mininet_drift.md) · [Policies](docs/mininet_policy.md) · [Enforcement](docs/mininet_enforcement.md)
 
+## Interactive experiment dashboard
+
+The optional read-only dashboard provides access to 36 accepted
+Mininet experiments across two scenarios, three seeds and six policies.
+
+### Dashboard features
+
+- Experiment overview and network topology
+- Traffic measurements and forecasting intervals
+- Concept drift detection and queue allocation
+- Matched policy comparisons
+- Independent CESNET forecasting results
+- CSV and JSON evidence exports
+
+### Local installation
+
+Run the following commands from the repository root.
+
+    cd SDN_Dashboard
+    python3.12 -m venv .dashboard-env
+    .dashboard-env/bin/python -m pip install -r requirements.txt
+    bash run_streamlit.sh
+
+Open http://127.0.0.1:8501 in your browser.
+
+The dashboard displays archived experimental measurements.
+It cannot modify network configurations or initiate experiments.
+
+A portable HTML version is included for offline demonstrations.
+
+See the [dashboard documentation](SDN_Dashboard/README.md)
+for detailed installation and usage instructions.
+
 ## Run offline tests
 
 In an Ubuntu 24.04 terminal at the repository root, use Python 3.12. The offline tests need no sudo or network emulation. Installing dependencies requires package access.
