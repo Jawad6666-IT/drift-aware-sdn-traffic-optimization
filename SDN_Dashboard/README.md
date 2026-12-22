@@ -1,34 +1,39 @@
-# SDN experiment explorer • supplemental application
+# SDN Lab · Experiment explorer
 
-Jawad Ullah | The Islamia University of Bahawalpur
+Jawad Ullah · Department of Information Technology · The Islamia University of Bahawalpur
 
-## Open on Windows in 30 seconds
-In File Explorer extract the package, open SDN_Dashboard and double-click Jawad_SDN_Dashboard.html. Choose Edge or Chrome. No server, login, VM, extensions or internet are needed. If your download opens as a preview, save the file and open it in the browser. Browser downloads appear in your selected download folder.
+[Public dashboard](https://jawad6666-it.github.io/drift-aware-sdn-traffic-optimization/) · [Published v0.2.0](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.0)
 
-## Demo in 3 minutes
-1. On Overview explain the topology, the shared 10 Mbit/s egress, the 36 accepted runs and the +0.599 ms mean difference.
-2. In Traffic & forecasts choose Shifted, 1001, Proposed, Random forest. At 325 s the actual was 14.482 Mbit/s. The prediction issued at 295 s was 5.290 Mbit/s. Move the slider. Change models without changing controller history.
-3. In Drift & queues, check the alarm in the window ending at 325 s. The scheduled decision and the readback completion at about 327.615 s are different timestamps. Review holds and applied events in the scrollable table.
-4. In Policy comparison switch between second-half and full-run summaries. The primary three pairs always use shifted seconds 300–600. Delay and bulk refer to the two traffic classes. A lower RTT is better.
-5. In CESNET show the separate byte benchmark. In Reports export CSV summaries or a JSON run report. A missing window stays blank. Changing a selector never sends a network command.
+This revision builds on the published dashboard. The online copy can differ until the revision is deployed. The application replays saved experiments. It has no credentials or switch controls.
 
-## Optional Streamlit on Ubuntu • 5–10 minutes
-Use a separate directory, outside both existing checkouts. Copy the SDN_Dashboard folder to ~/SDN_Dashboard. In the VS Code Ubuntu terminal connected to sdn-fyp, run these commands in order. Use Python 3.12 with venv and internet access for installation only.
+## Demonstrate a forecast in two minutes
 
-    cd ~/SDN_Dashboard
-    python3 -m unittest -v test_dashboard
+1. In Windows File Explorer, open Jawad_SDN_Dashboard.html in Edge or Chrome. It works offline.
+2. Choose Traffic & forecasts, Shifted, seed 1001, Proposed and Random forest. At 325 s, compare the 5.290 Mbit/s forecast issued at 295 s with 14.482 Mbit/s observed. The upper bound was 10.653 Mbit/s. Arrow keys move the time slider in five-second increments.
+3. In Drift & queues, distinguish the 325 s window from the alarm at 325.111 s and confirmed change near 327.615 s. The policy used measured fallback.
+4. Under Policy comparison, check the other seeds. In seconds 300–600 the proposed policy reduced P95 RTT on one seed. Across all three, it increased P95 RTT by 0.599 ms on average. The delay criterion failed. The largest bulk penalty was 3.024%, below 5%. The most changes in any run were three, below the ten-change budget.
+5. In Reports, export the three primary pairs or inspect the accepted reactive retry at shifted seed 1001. CESNET has a separate one-minute horizon and byte units. Never combine its values with Mininet rates.
+
+## Run locally in Ubuntu
+
+Allow 2–5 minutes. In the VS Code SSH Ubuntu terminal, start inside SDN_Dashboard. Use Python 3.12. Only installation needs internet access.
+
+    python3 -B -m unittest -v test_dashboard
     python3 -m venv .dashboard-env
     .dashboard-env/bin/python -m pip install -r requirements.txt
     .dashboard-env/bin/python -m pip check
     bash run_streamlit.sh
 
-In VS Code use Ports > Forward a Port > 8501. Use the displayed local address in the Windows browser, usually http://127.0.0.1:8501. Use Ctrl+C in the Ubuntu terminal to stop. No sudo, Mininet, GitHub credentials or database. If port 8501 is occupied use the standalone HTML. A changed data file triggers a validation error. Restore the original folder rather than editing any measurements.
+In VS Code, forward port 8501 under Ports and open the displayed address in the Windows browser. Keep the terminal running. Use Ctrl+C to stop. If port 8501 is already occupied, use the standalone HTML or the running instance. A checksum error calls for restoring data.json from a verified package.
 
-## Files and reproduction
-dashboard.py reads data.json and verifies its study-specific SHA-256. The dashboard UI, styling, SVG plots and export logic live in view.html. To recreate the portable file from this folder, run python3 dashboard.py --export. This replaces the generated HTML only. The 8 unit tests use Python's standard library. The optional developer smoke test verify_browser.py uses Python Playwright and Chromium. Set CHROMIUM to the browser executable and supply the running local Streamlit URL as its argument. The app itself does not require Playwright.
+## Interpret exports
 
-prepare.py is the reproducible packer for a developer with the original SDN_Final_Evidence_36.zip and the unchanged Evidence folder in the submission package. From a separate working copy in Ubuntu run python3 prepare.py ~/SDN_Final_Evidence_36.zip ../Evidence then run the tests. It verifies the pinned archive, 36 accepted receipts, time alignment and recorded bounds. No raw archive, private credentials, raw command logs or experimental controls are embedded.
+The run JSON includes the full selected trace. Window CSV contains upstream rates in bit/s and model forecasts aligned by target end. recorded_s is the tick recording time. event_s is blank without a transition. Missing values remain blank. The final observation has no subsequent decision. Run summaries include both full-trial and second-half metrics. Changes count the entire trial. Loss and missed sends are separate. The original archive retains the interrupted attempt.
 
-The model chart aligns forecasts to the end of the predicted five-second window. Issued forecasts whose targets fall outside the run do not appear. Invalid upstream observations show gaps. The error curve tracks forest health even for policies which ignore it. Queue state is derived from the initial minimum and confirmed changes through decision completion. The final restoration is separate. The CESNET tab contains aggregate test scores only.
+## Reproduce and check
 
-Historical experiment c3371f3. Public release v0.1.0 at 855fce4. This supplement is separate from the release. The study missed its latency target and FR004 remains partial. No new trials have been launched.
+Use python3 dashboard.py --export to rebuild the offline HTML from view.html and data.json. Rebuilding data requires the pinned original archive and the Evidence directory. In a separate working copy run python3 prepare.py ~/SDN_Final_Evidence_36.zip ../Evidence. The packer checks run identities, receipts, timing and bounds before replacing the data. Use python3 -B -m unittest -v test_dashboard to verify the result.
+
+For optional UI regression testing, install Playwright and Chromium separately. Set CHROMIUM to the executable path and run python3 verify_browser.py http://127.0.0.1:8501 in a second Ubuntu terminal. The test writes screenshots to the parent directory. Supply only the local Streamlit address. Run without an address to check the portable version alone.
+
+The experiment baseline is c3371f3. FR004 remains partial until the separate held-out burst evaluation is completed and reviewed.

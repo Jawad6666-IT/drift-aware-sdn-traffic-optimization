@@ -1,31 +1,16 @@
-SDN dashboard supplemental validation | 22 December 2026
+Dashboard review • 23 December 2026
+Based on the published v0.2.0 data. This revision is supplied for local review.
 
-The record below summarizes the development environment. It does not certify a live deployment on the student's laptop.
+12 Python unit tests passed. The archived study was rebuilt from the original
+evidence ZIP and the derived tables. The data.json SHA-256 remained
+581adbb753e8663537113290fcaf3e90bf5c634e24826216cd3427eaa89baa51.
 
-Inputs
-Pinned final evidence archive fdfcc4a7f7e563594f42229cad1b2d798bdf9f2cbb2f40f368eaafc603d9c981
-Evidence tables from the academic package (runs, primary, scores, cesnet).
-The packer selected accepted runs only, including the reactive retry 002 for shifted seed 1001.
+Chromium browser tests passed on standalone HTML and Streamlit 1.51.0.
+Each exercised six sections, all 36 trial selections and six report downloads.
+JSON contained 120 windows. CSV counts were 120, 6, 36, 3 and 3.
+Standalone checks at widths of 360, 768 and 1440 CSS pixels verified page
+width, active navigation, and keyboard movement to the first and last targets.
+The local Streamlit test used port 8620. The launcher uses 8501.
 
-Python checks
-test_actions (test_dashboard.EvidenceTest.test_actions) ... ok
-test_design (test_dashboard.EvidenceTest.test_design) ... ok
-test_export (test_dashboard.EvidenceTest.test_export) ... ok
-test_missing_or_altered (test_dashboard.EvidenceTest.test_missing_or_altered) ... ok
-test_offline (test_dashboard.EvidenceTest.test_offline) ... ok
-test_primary (test_dashboard.EvidenceTest.test_primary) ... ok
-test_scores (test_dashboard.EvidenceTest.test_scores) ... ok
-test_windows (test_dashboard.EvidenceTest.test_windows) ... ok
-
-----------------------------------------------------------------------
-Ran 8 tests in 0.312s
-
-OK
-
-Chromium browser checks | Playwright
-Portable HTML  PASS   all six pages, 36 selections, 6 downloads
-Local Streamlit 1.51.0  PASS   all six pages, 36 selections, 6 downloads
-The checks exercise selected-run JSON, 120 windows, 6 matched runs,
-36 accepted trials, 3 paired contrasts and 3 CESNET model summaries.
-The Streamlit test used loopback port 8573. The user launcher uses 8501.
-Review boundary: no network experiments, privileged controls or public deployment.
+The 36 trials and three invalid upstream windows are unchanged. No additional
+Mininet trials were run. Public deployment of these revisions is separate.
