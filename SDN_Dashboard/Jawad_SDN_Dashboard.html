@@ -492,6 +492,9 @@
           print-color-adjust: exact;
         }
       }
+    #seeds button[aria-pressed=true]{background:#10344a;color:white}
+      #seeds button:focus-visible{outline:3px solid #ce7021;outline-offset:3px}
+      @media(max-width:620px){nav button:last-child{grid-column:1/-1}}
     </style>
   </head>
   <body>
@@ -565,11 +568,11 @@
         <span>
           Experimental revision c3371f3 &nbsp; · &nbsp;
           <a
-            href="https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.0"
+            href="https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.1"
             target="_blank"
             rel="noopener"
           >
-            Based on release v0.2.0
+            Based on release v0.2.1
           </a>
           &nbsp; · &nbsp; Archived data only
         </span>
@@ -590,6 +593,7 @@
           "Policy comparison",
           "CESNET",
           "Reports",
+          "Burst plan",
         ],
         pol = ["proposed", "interval_only", "drift_only", "point", "reactive", "ordinary"],
         models = ["random_forest", "moving_average", "persistence"];
@@ -1097,6 +1101,33 @@
           )
         );
       }
+      const plan = {"status": "PROPOSED_NOT_AUTHORIZED", "allow_live": false, "original_commit": "c3371f34c09d1065ea0221f29c356fe4ca8818e2", "original_freeze_sha256": "ac2c31579f18f596add3bd6a65a24049906ea9fce8ac486798cc73c86acee648", "cohort": "fr004_burst_v1", "schedules": [{"seed": 1101, "duration_s": 600, "sample_s": 5, "horizon_s": 30, "delay_bps": 400000, "bulk_bps": [4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 14400000, 4800000, 4800000, 4800000], "bursts": [{"start_s": 310, "end_s": 325, "peak_bps": 16000000, "recovery_end_s": 360}, {"start_s": 360, "end_s": 370, "peak_bps": 14400000, "recovery_end_s": 405}, {"start_s": 405, "end_s": 415, "peak_bps": 14400000, "recovery_end_s": 470}, {"start_s": 470, "end_s": 485, "peak_bps": 14400000, "recovery_end_s": 515}, {"start_s": 515, "end_s": 530, "peak_bps": 14400000, "recovery_end_s": 570}, {"start_s": 570, "end_s": 585, "peak_bps": 14400000, "recovery_end_s": 600}], "split": "supplemental_test_only"}, {"seed": 1102, "duration_s": 600, "sample_s": 5, "horizon_s": 30, "delay_bps": 400000, "bulk_bps": [4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000], "bursts": [{"start_s": 310, "end_s": 325, "peak_bps": 14400000, "recovery_end_s": 375}, {"start_s": 375, "end_s": 390, "peak_bps": 16000000, "recovery_end_s": 420}, {"start_s": 420, "end_s": 430, "peak_bps": 16000000, "recovery_end_s": 485}, {"start_s": 485, "end_s": 495, "peak_bps": 16000000, "recovery_end_s": 550}, {"start_s": 550, "end_s": 565, "peak_bps": 16000000, "recovery_end_s": 600}], "split": "supplemental_test_only"}, {"seed": 1103, "duration_s": 600, "sample_s": 5, "horizon_s": 30, "delay_bps": 400000, "bulk_bps": [4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 14400000, 14400000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 16000000, 16000000, 16000000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000, 4800000], "bursts": [{"start_s": 310, "end_s": 325, "peak_bps": 16000000, "recovery_end_s": 375}, {"start_s": 375, "end_s": 390, "peak_bps": 14400000, "recovery_end_s": 440}, {"start_s": 440, "end_s": 450, "peak_bps": 14400000, "recovery_end_s": 485}, {"start_s": 485, "end_s": 495, "peak_bps": 16000000, "recovery_end_s": 545}, {"start_s": 545, "end_s": 560, "peak_bps": 16000000, "recovery_end_s": 590}], "split": "supplemental_test_only"}], "registry": [{"order": 1, "seed": 1101, "policy": "ordinary", "run_id": "fr004_burst_1101_ordinary_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 2, "seed": 1101, "policy": "reactive", "run_id": "fr004_burst_1101_reactive_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 3, "seed": 1101, "policy": "proposed", "run_id": "fr004_burst_1101_proposed_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 4, "seed": 1101, "policy": "point", "run_id": "fr004_burst_1101_point_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 5, "seed": 1101, "policy": "drift_only", "run_id": "fr004_burst_1101_drift_only_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 6, "seed": 1101, "policy": "interval_only", "run_id": "fr004_burst_1101_interval_only_001", "schedule_sha256": "10a5b083beab27519c5caf57f6be63cb7898a98be1fab83ea7a82ffa3b8fa0ee", "status": "PLANNED"}, {"order": 7, "seed": 1102, "policy": "point", "run_id": "fr004_burst_1102_point_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 8, "seed": 1102, "policy": "interval_only", "run_id": "fr004_burst_1102_interval_only_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 9, "seed": 1102, "policy": "reactive", "run_id": "fr004_burst_1102_reactive_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 10, "seed": 1102, "policy": "drift_only", "run_id": "fr004_burst_1102_drift_only_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 11, "seed": 1102, "policy": "ordinary", "run_id": "fr004_burst_1102_ordinary_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 12, "seed": 1102, "policy": "proposed", "run_id": "fr004_burst_1102_proposed_001", "schedule_sha256": "fe7951bc3ac65dfbb15148e3378afdaecda14384b1d2bef3378cf46776c17b67", "status": "PLANNED"}, {"order": 13, "seed": 1103, "policy": "drift_only", "run_id": "fr004_burst_1103_drift_only_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}, {"order": 14, "seed": 1103, "policy": "proposed", "run_id": "fr004_burst_1103_proposed_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}, {"order": 15, "seed": 1103, "policy": "interval_only", "run_id": "fr004_burst_1103_interval_only_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}, {"order": 16, "seed": 1103, "policy": "ordinary", "run_id": "fr004_burst_1103_ordinary_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}, {"order": 17, "seed": 1103, "policy": "point", "run_id": "fr004_burst_1103_point_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}, {"order": 18, "seed": 1103, "policy": "reactive", "run_id": "fr004_burst_1103_reactive_001", "schedule_sha256": "90e8877a3ee7d83ac4efc7ad050f327215788e9ae1f788d83cfa230ac11bfe37", "status": "PLANNED"}]};
+      let selectedPlan = 0;
+      function burstPlan() {
+        const s = plan.schedules[selectedPlan];
+        const list = plan.registry.filter(x => x.seed === s.seed);
+        const buttons = plan.schedules.map((x,i) =>
+          `<button aria-pressed="${i===selectedPlan}" onclick="selectedPlan=${i};go(6);document.querySelector('#seeds button[aria-pressed=true]').focus({preventScroll:true})">Seed ${x.seed}</button>`).join("");
+        const x = time => 52 + (time-300)*2.25;
+        const y = rate => 185-rate*9;
+        let path = "M52 "+y(4.8);
+        for(const b of s.bursts) path += ` H${x(b.start_s)} V${y(b.peak_bps/1e6)} H${x(b.end_s)} V${y(4.8)}`;
+        path += " H727";
+        const chart = `<div class="scroll" tabindex="0" aria-label="Planned bulk rates, scroll for the full timeline"><svg role="img" aria-label="Seed ${s.seed}, ${s.bursts.length} planned bursts. Exact values in the table below." viewBox="0 0 760 222" style="width:100%;min-width:560px;display:block;font:13px system-ui;fill:#344f67">
+          ${[0,4.8,10,16].map(v=>`<path d="M52 ${y(v)} H727" stroke="${v===10?'#aa4819':'#d5e2eb'}" stroke-dasharray="5 4"/><text x="41" text-anchor="end" y="${y(v)+4}">${v}</text>`).join('')}
+          <path d="${path} V185 H52 Z" fill="#009886" opacity=".12"/><path d="${path}" stroke="#00776c" fill="none" stroke-width="3"/>
+          ${[300,350,400,450,500,550,600].map(v=>`<text x="${x(v)}" y="207" text-anchor="middle">${v} s</text>`).join('')}
+          </svg></div>`;
+        return '<div class="banner"><b>FR004 · Proposed study · 0 of 18 trials run</b> Supervisor approval is pending. These schedules describe planned traffic. They contribute no measurements to the 36 accepted trials.</div>' +
+          card("Held-out burst traffic",p("Can the controller recover between short peaks? Each seed gives all six policies the same ten-minute schedule. The first 300 seconds hold bulk traffic at 4.8 Mbit/s.") +
+          '<div class="links" id="seeds" role="group" aria-label="Planned schedule">'+buttons+'</div>') +
+          '<div class="grid">'+card("Planned bulk rate · Mbit/s",p("Seed "+s.seed+" · 300–600 seconds · "+s.bursts.length+" peaks") + chart +
+          p("The dashed orange line marks the 10 Mbit/s link capacity. A separate delay-sensitive flow adds 0.4 Mbit/s throughout.")) +
+          card("Peak schedule · seed "+s.seed,table(["Time (s)","Length (s)","Mbit/s","Recovery (s)"],s.bursts.map(b=>[b.start_s+"–"+b.end_s,b.end_s-b.start_s,b.peak_bps/1e6,b.recovery_end_s-b.end_s])))+'</div>'+
+          card("Planned policy order",p(list.map(a=>a.order+". "+name(a.policy)).join("  →  "))+
+          p("For each trial, at least four peaks must show measured load above 10 Mbit/s followed by recovery below 7 Mbit/s. This check alone cannot establish acceptance.") +
+          '<div class="links">'+btn("All 18 planned trials · CSV","planned_trials")+btn("All schedules · JSON","planned_schedules")+'</div>');
+      }
       function go(i) {
         const focusNav = $("nav").contains(document.activeElement);
         if (i !== tab) {
@@ -1118,7 +1149,7 @@
           )
           .join("");
         if (focusNav) $("nav").children[i].focus({ preventScroll: true });
-        for (let e of document.querySelectorAll("select"))
+        for (let e of document.querySelectorAll("#filters select"))
           e.parentNode.hidden =
             ![1, 2, 3, 5].includes(i) || (e.id === "model" && i !== 1) || (e.id === "period" && i !== 3);
         scope = $("period").selectedIndex ? "all_" : "half_";
@@ -1179,6 +1210,7 @@
                   "The displayed data exclude the interrupted attempt. Select the shifted scenario, seed 1001 and reactive policy to inspect its accepted retry. No controls can change network state.",
                 ),
             ),
+          burstPlan,
         ][i]();
         $("content").classList.toggle("outcomes", i === 0);
         $("content").innerHTML =
@@ -1215,12 +1247,14 @@
       function downloadFile(key) {
         let data,
           filename = key;
-        if (key === "run") {
+        if (key === "planned_schedules") {
+          data = JSON.stringify(plan, null, 2);
+        } else if (key === "run") {
           data = JSON.stringify(r, null, 2);
           filename = r.run;
         } else {
           let arr =
-            key === "timeline"
+            key === "planned_trials" ? plan.registry : key === "timeline"
               ? r.series.map((z) => {
                   let obj = {
                     run: r.run,
@@ -1255,9 +1289,9 @@
         }
         let a = document.createElement("a");
         a.href = URL.createObjectURL(
-          new Blob([data], { type: key === "run" ? "application/json" : "text/csv" }),
+          new Blob([data], { type: ["run","planned_schedules"].includes(key) ? "application/json" : "text/csv" }),
         );
-        a.download = filename + (key === "run" ? ".json" : ".csv");
+        a.download = filename + (["run","planned_schedules"].includes(key) ? ".json" : ".csv");
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }

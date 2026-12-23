@@ -492,6 +492,9 @@
           print-color-adjust: exact;
         }
       }
+    #seeds button[aria-pressed=true]{background:#10344a;color:white}
+      #seeds button:focus-visible{outline:3px solid #ce7021;outline-offset:3px}
+      @media(max-width:620px){nav button:last-child{grid-column:1/-1}}
     </style>
   </head>
   <body>
@@ -565,11 +568,11 @@
         <span>
           Experimental revision c3371f3 &nbsp; · &nbsp;
           <a
-            href="https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.0"
+            href="https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.1"
             target="_blank"
             rel="noopener"
           >
-            Based on release v0.2.0
+            Based on release v0.2.1
           </a>
           &nbsp; · &nbsp; Archived data only
         </span>
@@ -590,6 +593,7 @@
           "Policy comparison",
           "CESNET",
           "Reports",
+          "Burst plan",
         ],
         pol = ["proposed", "interval_only", "drift_only", "point", "reactive", "ordinary"],
         models = ["random_forest", "moving_average", "persistence"];
@@ -1097,6 +1101,33 @@
           )
         );
       }
+      const plan = /*PLAN*/;
+      let selectedPlan = 0;
+      function burstPlan() {
+        const s = plan.schedules[selectedPlan];
+        const list = plan.registry.filter(x => x.seed === s.seed);
+        const buttons = plan.schedules.map((x,i) =>
+          `<button aria-pressed="${i===selectedPlan}" onclick="selectedPlan=${i};go(6);document.querySelector('#seeds button[aria-pressed=true]').focus({preventScroll:true})">Seed ${x.seed}</button>`).join("");
+        const x = time => 52 + (time-300)*2.25;
+        const y = rate => 185-rate*9;
+        let path = "M52 "+y(4.8);
+        for(const b of s.bursts) path += ` H${x(b.start_s)} V${y(b.peak_bps/1e6)} H${x(b.end_s)} V${y(4.8)}`;
+        path += " H727";
+        const chart = `<div class="scroll" tabindex="0" aria-label="Planned bulk rates, scroll for the full timeline"><svg role="img" aria-label="Seed ${s.seed}, ${s.bursts.length} planned bursts. Exact values in the table below." viewBox="0 0 760 222" style="width:100%;min-width:560px;display:block;font:13px system-ui;fill:#344f67">
+          ${[0,4.8,10,16].map(v=>`<path d="M52 ${y(v)} H727" stroke="${v===10?'#aa4819':'#d5e2eb'}" stroke-dasharray="5 4"/><text x="41" text-anchor="end" y="${y(v)+4}">${v}</text>`).join('')}
+          <path d="${path} V185 H52 Z" fill="#009886" opacity=".12"/><path d="${path}" stroke="#00776c" fill="none" stroke-width="3"/>
+          ${[300,350,400,450,500,550,600].map(v=>`<text x="${x(v)}" y="207" text-anchor="middle">${v} s</text>`).join('')}
+          </svg></div>`;
+        return '<div class="banner"><b>FR004 · Proposed study · 0 of 18 trials run</b> Supervisor approval is pending. These schedules describe planned traffic. They contribute no measurements to the 36 accepted trials.</div>' +
+          card("Held-out burst traffic",p("Can the controller recover between short peaks? Each seed gives all six policies the same ten-minute schedule. The first 300 seconds hold bulk traffic at 4.8 Mbit/s.") +
+          '<div class="links" id="seeds" role="group" aria-label="Planned schedule">'+buttons+'</div>') +
+          '<div class="grid">'+card("Planned bulk rate · Mbit/s",p("Seed "+s.seed+" · 300–600 seconds · "+s.bursts.length+" peaks") + chart +
+          p("The dashed orange line marks the 10 Mbit/s link capacity. A separate delay-sensitive flow adds 0.4 Mbit/s throughout.")) +
+          card("Peak schedule · seed "+s.seed,table(["Time (s)","Length (s)","Mbit/s","Recovery (s)"],s.bursts.map(b=>[b.start_s+"–"+b.end_s,b.end_s-b.start_s,b.peak_bps/1e6,b.recovery_end_s-b.end_s])))+'</div>'+
+          card("Planned policy order",p(list.map(a=>a.order+". "+name(a.policy)).join("  →  "))+
+          p("For each trial, at least four peaks must show measured load above 10 Mbit/s followed by recovery below 7 Mbit/s. This check alone cannot establish acceptance.") +
+          '<div class="links">'+btn("All 18 planned trials · CSV","planned_trials")+btn("All schedules · JSON","planned_schedules")+'</div>');
+      }
       function go(i) {
         const focusNav = $("nav").contains(document.activeElement);
         if (i !== tab) {
@@ -1118,7 +1149,7 @@
           )
           .join("");
         if (focusNav) $("nav").children[i].focus({ preventScroll: true });
-        for (let e of document.querySelectorAll("select"))
+        for (let e of document.querySelectorAll("#filters select"))
           e.parentNode.hidden =
             ![1, 2, 3, 5].includes(i) || (e.id === "model" && i !== 1) || (e.id === "period" && i !== 3);
         scope = $("period").selectedIndex ? "all_" : "half_";
@@ -1179,6 +1210,7 @@
                   "The displayed data exclude the interrupted attempt. Select the shifted scenario, seed 1001 and reactive policy to inspect its accepted retry. No controls can change network state.",
                 ),
             ),
+          burstPlan,
         ][i]();
         $("content").classList.toggle("outcomes", i === 0);
         $("content").innerHTML =
@@ -1215,12 +1247,14 @@
       function downloadFile(key) {
         let data,
           filename = key;
-        if (key === "run") {
+        if (key === "planned_schedules") {
+          data = JSON.stringify(plan, null, 2);
+        } else if (key === "run") {
           data = JSON.stringify(r, null, 2);
           filename = r.run;
         } else {
           let arr =
-            key === "timeline"
+            key === "planned_trials" ? plan.registry : key === "timeline"
               ? r.series.map((z) => {
                   let obj = {
                     run: r.run,
@@ -1255,9 +1289,9 @@
         }
         let a = document.createElement("a");
         a.href = URL.createObjectURL(
-          new Blob([data], { type: key === "run" ? "application/json" : "text/csv" }),
+          new Blob([data], { type: ["run","planned_schedules"].includes(key) ? "application/json" : "text/csv" }),
         );
-        a.download = filename + (key === "run" ? ".json" : ".csv");
+        a.download = filename + (["run","planned_schedules"].includes(key) ? ".json" : ".csv");
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }

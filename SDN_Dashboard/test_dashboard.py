@@ -129,7 +129,7 @@ class EvidenceTest(unittest.TestCase):
 
     def test_release_links(self):
         content = render()
-        self.assertIn("releases/tag/v0.2.0", content)
+        self.assertIn("releases/tag/v0.2.1", content)
         self.assertNotIn("releases/tag/v0.1.0", content)
         self.assertNotIn("STUDY_PLACEHOLDER", content)
 

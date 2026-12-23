@@ -14,3 +14,6 @@ The local Streamlit test used port 8620. The launcher uses 8501.
 
 The 36 trials and three invalid upstream windows are unchanged. No additional
 Mininet trials were run. Public deployment of these revisions is separate.
+
+Burst plan revision • standalone HTML
+15 dashboard tests passed. Chromium exercised seven views, 36 selections, six study downloads and two plan exports. Streamlit integration was not rerun for this revision.

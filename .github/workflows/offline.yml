@@ -20,4 +20,4 @@ jobs:
           MPLBACKEND: Agg
       - name: Verify dashboard evidence and exports
         working-directory: SDN_Dashboard
-        run: python -B -m unittest -v test_dashboard
+        run: python -B -m unittest -v test_dashboard test_plan_view

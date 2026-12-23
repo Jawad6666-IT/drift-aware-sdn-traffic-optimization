@@ -53,10 +53,25 @@ with sync_playwright() as tool:
             else:
                 assert len(json.load(open(file))["series"]) == 120
         print("36 selections and 6 downloads passed")
+        f.locator("nav button").nth(6).click()
+        expected=json.loads(Path("burst_plan.json").read_text())
+        for i,s in enumerate(expected["schedules"]):
+            f.locator("#seeds button").nth(i).click()
+            assert "Peak schedule · seed "+str(s["seed"]) in f.locator("#content").inner_text()
+            assert f.locator("tbody tr").count()==len(s["bursts"])
+        for i in range(2):
+            with page.expect_download(timeout=4000) as dl:
+                f.locator("#content article").last.locator("button").nth(i).click()
+            file=dl.value.path()
+            if i:
+                assert json.load(open(file))==expected
+            else:
+                assert list(csv.DictReader(open(file)))==[{k:str(v) for k,v in r.items()} for r in expected["registry"]]
+        print("All schedules and both plan exports verified")
     page.goto(Path("Jawad_SDN_Dashboard.html").resolve().as_uri())
     for width in (360, 768, 1440):
         page.set_viewport_size(dict(width=width, height=840))
-        for i in range(6):
+        for i in range(7):
             page.locator("nav button").nth(i).click()
             assert page.evaluate(
                 "document.documentElement.scrollWidth <= innerWidth"
@@ -67,6 +82,7 @@ with sync_playwright() as tool:
                 assert "Forecast unavailable" in page.locator("#read").inner_text()
                 page.locator("#scrub").press("End")
                 assert "600 s" in page.locator("#read").inner_text()
+            if width==1440 and i==6: page.screenshot(path="../plan.png",full_page=True)
             if width == 360 and i == 0:
                 page.screenshot(path="../mobile.png", full_page=True)
     print("Responsive layout and keyboard checks passed")

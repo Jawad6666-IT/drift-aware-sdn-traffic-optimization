@@ -16,11 +16,19 @@ def read_report(report_path):
     return json.loads(raw)
 
 
+def read_plan(path):
+    value = json.loads(Path(path).read_text(encoding="utf8"))
+    raw = json.dumps(value,sort_keys=True,separators=(",",":")).encode()
+    if hashlib.sha256(raw).hexdigest() != "fe951aa4e036696e4f644aaddba3286a0805815701fde780f066f61240cb0b67":
+        raise ValueError("Unverified burst plan")
+    return value
+
+
 def render():
     data = json.dumps(read_report(BASE / "data.json"), separators=(",", ":")).replace(
         "<", r"\u003c"
     )
-    return (BASE / "view.html").read_text(encoding="utf8").replace("/*DATA*/", data)
+    return (BASE / "view.html").read_text(encoding="utf8").replace("/*PLAN*/", json.dumps(read_plan(BASE / "burst_plan.json"))).replace("/*DATA*/", data)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Jawad Ullah · Department of Information Technology · The Islamia University of Bahawalpur
 
-[Public dashboard](https://jawad6666-it.github.io/drift-aware-sdn-traffic-optimization/) · [Published v0.2.0](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.0)
+[Public dashboard](https://jawad6666-it.github.io/drift-aware-sdn-traffic-optimization/) · [Published v0.2.1](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/tag/v0.2.1)
 
 This revision builds on the published dashboard. The online copy can differ until the revision is deployed. The application replays saved experiments. It has no credentials or switch controls.
 
@@ -18,7 +18,7 @@ This revision builds on the published dashboard. The online copy can differ unti
 
 Allow 2–5 minutes. In the VS Code SSH Ubuntu terminal, start inside SDN_Dashboard. Use Python 3.12. Only installation needs internet access.
 
-    python3 -B -m unittest -v test_dashboard
+    python3 -B -m unittest -v test_dashboard test_plan_view
     python3 -m venv .dashboard-env
     .dashboard-env/bin/python -m pip install -r requirements.txt
     .dashboard-env/bin/python -m pip check
@@ -32,8 +32,12 @@ The run JSON includes the full selected trace. Window CSV contains upstream rate
 
 ## Reproduce and check
 
-Use python3 dashboard.py --export to rebuild the offline HTML from view.html and data.json. Rebuilding data requires the pinned original archive and the Evidence directory. In a separate working copy run python3 prepare.py ~/SDN_Final_Evidence_36.zip ../Evidence. The packer checks run identities, receipts, timing and bounds before replacing the data. Use python3 -B -m unittest -v test_dashboard to verify the result.
+Use python3 dashboard.py --export to rebuild the offline HTML from view.html and data.json. Rebuilding data requires the pinned original archive and the Evidence directory. In a separate working copy run python3 prepare.py ~/SDN_Final_Evidence_36.zip ../Evidence. The packer checks run identities, receipts, timing and bounds before replacing the data. Use python3 -B -m unittest -v test_dashboard test_plan_view to verify the result.
 
 For optional UI regression testing, install Playwright and Chromium separately. Set CHROMIUM to the executable path and run python3 verify_browser.py http://127.0.0.1:8501 in a second Ubuntu terminal. The test writes screenshots to the parent directory. Supply only the local Streamlit address. Run without an address to check the portable version alone.
 
 The experiment baseline is c3371f3. FR004 remains partial until the separate held-out burst evaluation is completed and reviewed.
+
+## FR004 burst plan
+
+The **Burst plan** tab shows three proposed traffic schedules and the order of 18 planned trials. Supervisor approval is pending. No supplemental measurements have been collected. The CSV and JSON plan downloads are separate from the 36 accepted runs. The downloadable v0.2.1 release predates this tab.

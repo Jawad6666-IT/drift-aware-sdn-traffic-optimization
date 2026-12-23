@@ -2,7 +2,7 @@
 
 [![Offline unit tests](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/workflows/offline.yml/badge.svg)](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/workflows/offline.yml)
 
-[Explore the dashboard](https://jawad6666-it.github.io/drift-aware-sdn-traffic-optimization/) · [Download the v0.2.0 HTML](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/download/v0.2.0/Jawad_SDN_Dashboard.html) · [Demonstration guide](SDN_Dashboard/README.md)
+[Explore the dashboard](https://jawad6666-it.github.io/drift-aware-sdn-traffic-optimization/) · [Download the v0.2.1 HTML](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/releases/download/v0.2.1/Jawad_SDN_Dashboard.html) · [Demonstration guide](SDN_Dashboard/README.md)
 
 A Python command-line prototype for forecasting offered traffic and controlling two queues on an emulated bottleneck. The study compares six policies in a dedicated Mininet lab. It does not establish production performance.
 
@@ -81,7 +81,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest -q tests/unit
 ```
 
-The experimental checkout passed 269 backend tests. [Published dashboard checks](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/runs/51182151427) passed at 70b8018. Run the current dashboard tests from SDN_Dashboard with `python3 -B -m unittest -v test_dashboard`. [GitHub Actions offline tests](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/runs/51102730850) passed on commit fc5efcb.
+The experimental checkout passed 269 backend tests. [Published dashboard checks](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/runs/51182151427) passed at 70b8018. Run the current dashboard tests from SDN_Dashboard with `python3 -B -m unittest -v test_dashboard test_plan_view`. [GitHub Actions offline tests](https://github.com/Jawad6666-IT/drift-aware-sdn-traffic-optimization/actions/runs/51102730850) passed on commit fc5efcb.
 
 ## Run a live topology check
 
@@ -160,3 +160,7 @@ There were 37 attempts and 36 accepted runs. After host standby interrupted shif
 ## Attribution
 
 Jawad Ullah, The Islamia University of Bahawalpur. See CITATION.cff. Redistribution terms await owner review. Dataset and external dependency terms apply separately.
+
+## FR004 burst plan
+
+The **Burst plan** tab shows three proposed traffic schedules and the order of 18 planned trials. Supervisor approval is pending. No supplemental measurements have been collected. The CSV and JSON plan downloads are separate from the 36 accepted runs. The downloadable v0.2.1 release predates this tab.
